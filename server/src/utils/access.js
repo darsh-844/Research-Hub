@@ -1,0 +1,2 @@
+import Project from '../models/Project.js';
+export async function getProjectForUser(id,user){const p=await Project.findById(id);if(!p)throw Object.assign(new Error('Project not found'),{status:404});const allowed=user.role==='FACULTY'?String(p.supervisor)===String(user._id):p.members.some(x=>String(x)===String(user._id));if(!allowed)throw Object.assign(new Error('You are not a member of this project'),{status:403});return p;}
